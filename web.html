@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAJU — Plateforme Médicale de Référence · Saint-Louis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#051020;
+  --navy-900:#0A1D37;
+  --navy-800:#122B4D;
+  --blue-700:#0043A8;
+  --blue-600:#0052CC;
+  --blue-500:#0066FF;
+  --blue-100:#E8F1FF;
+  --blue-50:#F4F8FF;
+  --emerald-700:#047857;
+  --emerald-600:#059669;
+  --emerald-50:#ECFDF5;
+  --amber-700:#B45309;
+  --amber-50:#FFFBEB;
+  --red-600:#DC2626;
+  --red-50:#FEF2F2;
+  --bg:#F5F7FA;
+  --surface:#FFFFFF;
+  --ink:#0B1526;
+  --ink-2:#334155;
+  --muted:#64748B;
+  --border:#E2E8F0;
+  --border-soft:#EEF2F6;
+  --shadow-xs:0 1px 2px rgba(10,29,55,.04);
+  --shadow-sm:0 4px 14px -2px rgba(10,29,55,.07);
+  --shadow-md:0 18px 40px -12px rgba(10,29,55,.14);
+  --shadow-lg:0 28px 64px -12px rgba(10,29,55,.26);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:var(--bg);color:var(--ink);min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"cv02","cv03","cv04","cv11";
+  font-variant-numeric:tabular-nums;
+}
+button,input,select{font-family:inherit}
+.hide{display:none !important}
+svg.ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.ic-sm{width:15px;height:15px}
+svg.ic-xs{width:13px;height:13px}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  position:sticky;top:0;z-index:50;height:72px;
+  background:rgba(255,255,255,0.92);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  max-width:1280px;margin:0 auto;height:100%;padding:0 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.brand-name{font-size:19px;font-weight:800;letter-spacing:-0.035em;color:var(--navy-900);line-height:1}
+.brand-sub{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-top:3px}
+
+.role-switch{
+  display:flex;background:#F1F5F9;padding:4px;border-radius:10px;border:1px solid var(--border-soft);
+}
+.role-switch button{
+  border:0;background:transparent;padding:7px 15px;border-radius:7px;
+  font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;
+  display:flex;align-items:center;gap:7px;transition:all .18s ease;
+}
+.role-switch button:hover{color:var(--navy-900)}
+.role-switch button.on{
+  background:#fff;color:var(--navy-900);
+  box-shadow:0 1px 3px rgba(10,29,55,.1), 0 1px 2px rgba(10,29,55,.06);
+}
+
+.nav-actions{display:flex;align-items:center;gap:10px}
+.btn-nav{
+  padding:9px 15px;border-radius:9px;font-size:13px;font-weight:600;
+  cursor:pointer;transition:.18s;border:1px solid var(--border);background:#fff;color:var(--ink);
+  display:inline-flex;align-items:center;gap:7px;
+}
+.btn-nav:hover{background:#F8FAFC;border-color:#CBD5E1}
+.btn-nav.primary{background:var(--blue-600);color:#fff;border-color:var(--blue-600)}
+.btn-nav.primary:hover{background:var(--blue-700)}
+.badge-num{background:var(--blue-100);color:var(--blue-600);padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700}
+
+/* ================= HERO ================= */
+.hero{
+  background:linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 56%, var(--navy-800) 100%);
+  color:#fff;position:relative;overflow:hidden;padding:48px 28px 64px;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+  background-size:48px 48px;pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;right:-100px;top:-140px;width:560px;height:560px;
+  background:radial-gradient(circle, rgba(0,102,255,0.26) 0%, transparent 66%);
+  pointer-events:none;
+}
+.hero-inner{max-width:1224px;margin:0 auto;position:relative;z-index:2}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;
+  color:#BFDBFE;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);
+  padding:6px 13px;border-radius:999px;margin-bottom:18px;
+}
+.hero h1{
+  font-size:clamp(28px, 3.4vw, 40px);font-weight:700;letter-spacing:-0.035em;
+  line-height:1.12;max-width:740px;margin-bottom:12px;
+}
+.hero p.lead{font-size:15.5px;color:#CBD5E1;max-width:600px;line-height:1.55;margin-bottom:28px}
+
+/* Unified Enterprise Search Bar */
+.search-bar{
+  background:#fff;border-radius:14px;padding:7px;
+  display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:6px;
+  box-shadow:var(--shadow-lg);align-items:center;max-width:1080px;
+}
+.s-field{
+  display:flex;align-items:center;gap:11px;padding:9px 14px;
+  border-radius:10px;transition:.15s;border:1px solid transparent;
+}
+.s-field.sep{border-left:1px solid var(--border-soft);border-radius:0}
+.s-field:focus-within{background:#F8FAFC;border-color:var(--border);border-radius:10px}
+.s-field .ic{color:var(--blue-600)}
+.s-field-body{flex:1;min-width:0}
+.s-field label{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.s-field input,.s-field select{
+  width:100%;border:0;background:transparent;font-size:14px;font-weight:600;
+  color:var(--ink);outline:none;
+}
+.s-field input::placeholder{color:#94A3B8;font-weight:500}
+.btn-search{
+  background:var(--blue-600);color:#fff;border:0;border-radius:10px;
+  padding:15px 26px;font-size:14px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;transition:.18s;height:100%;
+}
+.btn-search:hover{background:var(--blue-700)}
+
+/* Trust Strip */
+.trust-strip{background:#fff;border-bottom:1px solid var(--border)}
+.trust-inner{
+  max-width:1224px;margin:0 auto;padding:16px 28px;
+  display:grid;grid-template-columns:repeat(4, 1fr);gap:18px;
+}
+.trust-item{display:flex;align-items:center;gap:11px;font-size:12.5px;color:var(--ink-2);font-weight:500}
+.trust-icon{
+  width:32px;height:32px;border-radius:8px;background:var(--blue-50);
+  color:var(--blue-600);display:flex;align-items:center;justify-content:center;flex:none;
+}
+
+/* ================= MAIN CONTAINER ================= */
+.container{max-width:1224px;margin:0 auto;padding:30px 28px 72px}
+.section-bar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;
+  margin-bottom:20px;
+}
+.section-bar h2{font-size:19px;font-weight:700;letter-spacing:-0.02em;color:var(--navy-900)}
+.section-bar p{font-size:13px;color:var(--muted);margin-top:2px}
+
+.filter-pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{
+  padding:8px 14px;border-radius:8px;border:1px solid var(--border);
+  background:#fff;color:var(--ink-2);font-size:12.5px;font-weight:600;cursor:pointer;
+  transition:.15s;display:inline-flex;align-items:center;gap:6px;
+}
+.pill:hover{border-color:#94A3B8}
+.pill.on{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+
+/* ================= DOCTOR CARDS ================= */
+.doc-list{display:flex;flex-direction:column;gap:16px}
+.doc-card{
+  background:#fff;border:1px solid var(--border);border-radius:14px;
+  box-shadow:var(--shadow-xs);transition:border-color .2s, box-shadow .2s, transform .2s;
+  display:grid;grid-template-columns:370px 1fr;overflow:hidden;
+}
+.doc-card:hover{border-color:#CBD5E1;box-shadow:var(--shadow-sm)}
+.doc-info{padding:24px;border-right:1px solid var(--border-soft);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.doc-head{display:flex;gap:14px;align-items:flex-start}
+.avatar{
+  width:60px;height:60px;border-radius:14px;background:var(--navy-900);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;
+  flex:none;overflow:hidden;border:1px solid var(--border-soft);position:relative;
+}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar.c2{background:linear-gradient(135deg,#1E3A5F,#0F2340)}
+.avatar.c3{background:linear-gradient(135deg,#0F4C5C,#082D38)}
+.avatar.c4{background:linear-gradient(135deg,#2B3A67,#151F3A)}
+.avatar.c5{background:linear-gradient(135deg,#1A4B5C,#0C2A36)}
+.doc-name{
+  font-size:16px;font-weight:700;color:var(--navy-900);cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.doc-name:hover{color:var(--blue-600)}
+.verified{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;font-weight:600;color:var(--emerald-700);
+  background:var(--emerald-50);padding:2px 8px;border-radius:999px;
+}
+.doc-spec{font-size:13px;color:var(--blue-600);font-weight:600;margin-top:3px}
+.doc-meta{display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--ink-2)}
+.doc-meta div{display:flex;align-items:center;gap:8px}
+.doc-meta .ic{color:var(--muted)}
+.doc-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:14px;border-top:1px solid var(--border-soft);
+}
+.fee{font-size:14.5px;font-weight:700;color:var(--navy-900)}
+.fee span{font-size:11.5px;font-weight:500;color:var(--muted);display:block}
+.link-btn{
+  background:none;border:0;color:var(--blue-600);font-size:13px;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border-radius:7px;transition:.15s;
+}
+.link-btn:hover{background:var(--blue-50)}
+
+/* Inline Calendar Matrix with Week Switcher */
+.doc-agenda{padding:20px 24px;background:#FAFBFD;display:flex;flex-direction:column;justify-content:space-between}
+.agenda-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.week-lbl{font-size:12px;font-weight:600;color:var(--ink-2)}
+.week-nav{display:flex;gap:6px}
+.wk-btn{
+  width:28px;height:28px;border-radius:7px;border:1px solid var(--border);
+  background:#fff;color:var(--ink-2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;
+}
+.wk-btn:hover:not(:disabled){border-color:var(--blue-600);color:var(--blue-600)}
+.wk-btn:disabled{opacity:.35;cursor:not-allowed}
+
+.agenda-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:14px}
+.day-col-head{text-align:center;padding-bottom:9px;margin-bottom:10px;border-bottom:1px solid var(--border)}
+.day-col-head b{display:block;font-size:13px;color:var(--navy-900)}
+.day-col-head span{font-size:12px;color:var(--muted)}
+.slot-stack{display:grid;grid-template-columns:repeat(2, 1fr);gap:7px}
+.slot-btn{
+  padding:9px 0;border-radius:8px;border:1px solid #D4E4FF;
+  background:var(--blue-50);color:var(--blue-600);
+  font-size:13px;font-weight:600;cursor:pointer;transition:all .15s ease;text-align:center;
+}
+.slot-btn:hover{background:var(--blue-600);color:#fff;border-color:var(--blue-600);transform:translateY(-1px)}
+.slot-btn.taken{
+  background:#F1F5F9;border-color:#E2E8F0;color:#94A3B8;
+  text-decoration:line-through;cursor:not-allowed;transform:none;
+}
+.agenda-note{
+  margin-top:14px;font-size:11.5px;color:var(--muted);
+  display:flex;align-items:center;justify-content:space-between;
+}
+
+.empty-state{
+  background:#fff;border:1px dashed #CBD5E1;border-radius:14px;
+  padding:48px 24px;text-align:center;color:var(--muted);
+}
+.empty-state h3{color:var(--navy-900);font-size:16px;margin:10px 0 6px}
+
+.emergency-bar{
+  margin-top:26px;background:#fff;border:1px solid var(--border);
+  border-left:3px solid var(--amber-700);border-radius:10px;
+  padding:14px 18px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink-2);
+}
+.emergency-bar .ic{color:var(--amber-700)}
+
+/* ================= SLIDE-OVER PROFILE DRAWER ================= */
+.drawer-backdrop{
+  position:fixed;inset:0;background:rgba(5,16,32,0.48);backdrop-filter:blur(4px);
+  z-index:95;display:flex;justify-content:flex-end;
+}
+.drawer{
+  width:min(480px, 100%);height:100%;background:#fff;
+  box-shadow:var(--shadow-lg);display:flex;flex-direction:column;
+  animation:slideIn .22s cubic-bezier(.16,1,.3,1);
+}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.drawer-head{
+  padding:20px 24px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.drawer-head h3{font-size:16px;font-weight:700;color:var(--navy-900)}
+.drawer-body{flex:1;overflow-y:auto;padding:24px}
+.drawer-foot{padding:16px 24px;border-top:1px solid var(--border);background:#FAFBFD}
+
+.map-card{
+  border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:16px;
+}
+.map-visual{
+  height:124px;background:
+    radial-gradient(circle at 62% 52%, rgba(0,82,204,0.16), transparent 45%),
+    linear-gradient(135deg, #EEF4FB 0%, #E2ECF8 100%);
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.map-visual::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(10,29,55,0.05) 1px, transparent 1px),linear-gradient(90deg, rgba(10,29,55,0.05) 1px, transparent 1px);
+  background-size:24px 24px;
+}
+.map-pin{
+  position:relative;z-index:2;background:var(--navy-900);color:#fff;
+  padding:7px 12px;border-radius:999px;font-size:12px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow-sm);
+}
+.map-meta{padding:12px 14px;background:#fff;font-size:12.5px;color:var(--ink-2);display:flex;justify-content:space-between;align-items:center}
+
+/* ================= MODAL + 3-STEP STEPPER ================= */
+.backdrop{
+  position:fixed;inset:0;background:rgba(5,16,32,0.55);backdrop-filter:blur(4px);
+  z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.modal{
+  background:#fff;border-radius:16px;width:min(540px, 100%);
+  box-shadow:var(--shadow-lg);overflow:hidden;border:1px solid var(--border);
+  animation:pop .2s ease;
+}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.modal-head{
+  padding:18px 24px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.modal-head h3{font-size:16.5px;font-weight:700;color:var(--navy-900)}
+.close-btn{
+  width:32px;height:32px;border-radius:8px;border:0;background:#F1F5F9;
+  color:var(--ink-2);cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.close-btn:hover{background:#E2E8F0}
+.modal-body{padding:22px 24px}
+
+.stepper{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.step-item{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--muted)}
+.step-dot{
+  width:22px;height:22px;border-radius:50%;background:#F1F5F9;color:var(--muted);
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;
+}
+.step-item.active{color:var(--navy-900)}
+.step-item.active .step-dot{background:var(--blue-600);color:#fff}
+.step-item.done{color:var(--emerald-600)}
+.step-item.done .step-dot{background:var(--emerald-50);color:var(--emerald-600)}
+.step-line{flex:1;height:1.5px;background:var(--border)}
+
+.summary-box{
+  background:#F8FAFC;border:1px solid var(--border);border-radius:12px;
+  padding:14px 16px;margin-bottom:16px;
+}
+.s-row{display:flex;justify-content:space-between;padding:6px 0;font-size:13px;border-bottom:1px solid var(--border-soft)}
+.s-row:last-child{border-bottom:0}
+.s-row span:first-child{color:var(--muted)}
+.s-row span:last-child{font-weight:600;color:var(--navy-900);text-align:right}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.f-group{display:flex;flex-direction:column;gap:5px}
+.f-group.full{grid-column:1 / -1}
+.f-group label{font-size:12px;font-weight:600;color:var(--ink-2)}
+.f-group input,.f-group select{
+  padding:10px 12px;border:1px solid #CBD5E1;border-radius:9px;
+  font-size:13.5px;outline:none;transition:.15s;background:#fff;color:var(--ink);
+}
+.f-group input:focus,.f-group select:focus{border-color:var(--blue-600);box-shadow:0 0 0 3px rgba(0,82,204,.12)}
+.err-txt{font-size:11.5px;color:var(--red-600);font-weight:500;margin-top:2px}
+
+.otp-row{display:flex;gap:12px;justify-content:center;margin:18px 0}
+.otp-box{
+  width:54px;height:58px;text-align:center;font-size:22px;font-weight:700;
+  border:1.5px solid #CBD5E1;border-radius:12px;outline:none;color:var(--navy-900);
+  transition:.15s;
+}
+.otp-box:focus{border-color:var(--blue-600);box-shadow:0 0 0 3px rgba(0,82,204,.14)}
+
+.btn-primary{
+  width:100%;padding:12px 18px;border-radius:10px;border:0;
+  background:var(--blue-600);color:#fff;font-size:14px;font-weight:600;
+  cursor:pointer;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-primary:hover{background:var(--blue-700)}
+.btn-secondary{
+  width:100%;padding:11px 18px;border-radius:10px;border:1px solid var(--border);
+  background:#fff;color:var(--ink);font-size:13.5px;font-weight:600;
+  cursor:pointer;margin-top:8px;transition:.15s;
+}
+.btn-secondary:hover{background:#F8FAFC}
+
+.sms-preview{
+  background:var(--navy-900);color:#E2E8F0;border-radius:12px;padding:15px 16px;
+  font-size:13px;line-height:1.5;margin:14px 0 18px;
+}
+.sms-preview .sms-h{
+  display:flex;justify-content:space-between;font-size:10.5px;color:#94A3B8;
+  text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px;font-weight:700;
+}
+
+/* ================= SAAS WORKSPACE ================= */
+.saas{max-width:1280px;margin:28px auto 64px;padding:0 28px}
+.saas-shell{
+  background:#fff;border:1px solid var(--border);border-radius:16px;
+  box-shadow:var(--shadow-md);display:grid;grid-template-columns:248px 1fr;
+  min-height:660px;overflow:hidden;
+}
+.sidebar{background:var(--navy-950);color:#CBD5E1;padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.side-label{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748B;padding:10px 12px 6px}
+.side-link{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 12px;border-radius:9px;font-size:13.5px;font-weight:500;
+  color:#CBD5E1;cursor:pointer;transition:.15s;
+}
+.side-link .left{display:flex;align-items:center;gap:10px}
+.side-link:hover{background:rgba(255,255,255,0.06);color:#fff}
+.side-link.on{background:var(--blue-600);color:#fff;font-weight:600}
+.count-pill{background:rgba(255,255,255,0.16);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px}
+
+.workspace{padding:28px 32px;background:#FAFBFD;overflow:auto}
+.ws-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+.ws-head h2{font-size:21px;font-weight:700;letter-spacing:-0.02em;color:var(--navy-900)}
+.ws-head p{font-size:13px;color:var(--muted);margin-top:2px}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4, 1fr);gap:14px;margin-bottom:22px}
+.kpi-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;box-shadow:var(--shadow-xs)}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12.5px;font-weight:500;margin-bottom:10px}
+.kpi-val{font-size:26px;font-weight:700;letter-spacing:-0.02em;color:var(--navy-900)}
+.kpi-sub{font-size:12px;color:var(--emerald-600);font-weight:600;margin-top:4px}
+
+.panel{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-xs);overflow:hidden;margin-bottom:20px}
+.panel-head{padding:16px 20px;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;justify-content:space-between}
+.panel-head h3{font-size:14.5px;font-weight:700;color:var(--navy-900)}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:13px 18px;text-align:left;border-bottom:1px solid var(--border-soft)}
+th{background:#F8FAFC;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#FAFBFD}
+
+.status{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.status.ok{background:var(--emerald-50);color:var(--emerald-700)}
+.status.wait{background:var(--amber-50);color:var(--amber-700)}
+.status.in{background:var(--blue-100);color:var(--blue-600)}
+.status.muted{background:#F1F5F9;color:var(--muted)}
+
+.act-btn{
+  padding:6px 12px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;
+  border:1px solid var(--border);background:#fff;color:var(--ink);transition:.15s;margin-right:6px;
+}
+.act-btn:hover{background:#F8FAFC;border-color:#94A3B8}
+.act-btn.primary{background:var(--blue-600);color:#fff;border-color:var(--blue-600)}
+.act-btn.primary:hover{background:var(--blue-700)}
+.act-btn.danger{color:var(--red-600);border-color:#FECACA;background:var(--red-50)}
+.act-btn.danger:hover{background:#FEE2E2}
+
+.chart-wrap{padding:20px}
+.bars{display:grid;grid-template-columns:repeat(6, 1fr);gap:18px;align-items:end;height:140px}
+.bar-item{display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar-val{font-size:11.5px;font-weight:600;color:var(--ink-2)}
+.bar-rect{width:100%;max-width:44px;border-radius:6px 6px 2px 2px;background:#DBEAFE}
+.bar-rect.peak{background:var(--blue-600)}
+.bar-lbl{font-size:12px;color:var(--muted);font-weight:500}
+
+/* Mobile Bottom Nav */
+.mob-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:60;
+  background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);
+  border-top:1px solid var(--border);padding:8px 12px 12px;
+}
+.mob-nav button{
+  flex:1;border:0;background:none;color:var(--muted);font-size:11px;font-weight:600;
+  display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;
+}
+.mob-nav button.on{color:var(--blue-600)}
+
+.toast{
+  position:fixed;bottom:24px;right:24px;background:var(--navy-950);color:#fff;
+  padding:13px 18px;border-radius:10px;font-size:13px;font-weight:500;
+  box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;
+  opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:200;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:960px){
+  .role-switch{display:none}
+  .mob-nav{display:flex}
+  body{padding-bottom:68px}
+  .search-bar{grid-template-columns:1fr}
+  .s-field.sep{border-left:0;border-top:1px solid var(--border-soft)}
+  .doc-card{grid-template-columns:1fr}
+  .doc-info{border-right:0;border-bottom:1px solid var(--border-soft)}
+  .trust-inner,.kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .saas-shell{grid-template-columns:1fr}
+  .sidebar{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="nav-inner">
+    <div class="brand" onclick="switchSpace('patient')">
+      <!-- Custom Bespoke FAJU Logo: Pont Faidherbe Arch + Precision Medical Cross -->
+      <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+        <rect width="38" height="38" rx="10" fill="#0A1D37"/>
+        <path d="M8 26.5C11.5 21 15 19.5 19 19.5C23 19.5 26.5 21 30 26.5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+        <path d="M19 9.5V23.5M12 16.5H26" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="29" cy="10" r="3" fill="#0066FF"/>
+      </svg>
+      <div>
+        <div class="brand-name">FAJU</div>
+        <div class="brand-sub">Santé · Saint-Louis</div>
+      </div>
+    </div>
+
+    <div class="role-switch" role="tablist">
+      <button class="on" data-space="patient">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        Portail Patient
+      </button>
+      <button data-space="pro">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Espace Praticien
+      </button>
+      <button data-space="admin">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Administration
+      </button>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn-nav" onclick="openMyRdv()">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Mes RDV <span class="badge-num" id="rdvBadge">1</span>
+      </button>
+      <button class="btn-nav primary" onclick="toast('Accès espace sécurisé patient / praticien')">Connexion</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= SPACE 1: PORTAIL PATIENT ================= -->
+<main id="space-patient">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-kicker">
+        <svg class="ic ic-xs" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        Réseau médical vérifié · Région de Saint-Louis, Sénégal
+      </div>
+      <h1>Prenez rendez-vous en ligne avec un professionnel de santé vérifié.</h1>
+      <p class="lead">Comparez les disponibilités en temps réel, réservez en moins de deux minutes et recevez votre confirmation par SMS.</p>
+
+      <div class="search-bar">
+        <div class="s-field">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <div class="s-field-body">
+            <label>Praticien ou mot-clé</label>
+            <input id="qText" type="text" placeholder="Ex. Dr Fall, Gynécologue, Clinique..." oninput="renderDoctors()">
+          </div>
+        </div>
+        <div class="s-field sep">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+          <div class="s-field-body">
+            <label>Spécialité</label>
+            <select id="qSpec" onchange="renderDoctors()">
+              <option value="">Toutes spécialités</option>
+              <option value="Gynécologie" selected>Gynécologie</option>
+              <option value="Pédiatrie">Pédiatrie</option>
+              <option value="Cardiologie">Cardiologie</option>
+              <option value="Médecine générale">Médecine générale</option>
+            </select>
+          </div>
+        </div>
+        <div class="s-field sep">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div class="s-field-body">
+            <label>Quartier · Saint-Louis</label>
+            <select id="qLoc" onchange="renderDoctors()">
+              <option value="">Tous quartiers</option>
+              <option value="Île">Île de Saint-Louis</option>
+              <option value="Sor">Sor</option>
+              <option value="Ndiolofène">Ndiolofène</option>
+              <option value="Guet Ndar">Guet Ndar</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-search" onclick="document.getElementById('resultsAnchor').scrollIntoView({behavior:'smooth'})">
+          Rechercher
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="trust-inner">
+      <div class="trust-item"><div class="trust-icon"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div>Praticiens contrôlés (Diplôme & Ordre)</div>
+      <div class="trust-item"><div class="trust-icon"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>Confirmation & rappels SMS (24h avant)</div>
+      <div class="trust-item"><div class="trust-icon"><svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>Protection des données · Loi 2008-12</div>
+      <div class="trust-item"><div class="trust-icon"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>Réservation gratuite, paiement sur place</div>
+    </div>
+  </div>
+
+  <div class="container" id="resultsAnchor">
+    <div class="section-bar">
+      <div>
+        <h2 id="resTitle">3 professionnels disponibles</h2>
+        <p>Cliquez directement sur un créneau pour réserver, ou ouvrez la fiche complète du praticien.</p>
+      </div>
+      <div class="filter-pills">
+        <button class="pill on" data-sort="avail" onclick="setSort('avail',this)">Prochaine disponibilité</button>
+        <button class="pill" data-sort="price" onclick="setSort('price',this)">Tarif croissant</button>
+        <button class="pill" id="wolofPill" onclick="toggleWolof(this)">Parle Wolof</button>
+      </div>
+    </div>
+
+    <div class="doc-list" id="docList"></div>
+
+    <div class="emergency-bar">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      <span><b>Information médicale :</b> FAJU n'est pas un service d'urgence. En cas d'urgence vitale, contactez immédiatement les secours ou le Centre Hospitalier Régional de Saint-Louis.</span>
+    </div>
+  </div>
+</main>
+
+<!-- ================= SPACE 2: ESPACE PRATICIEN ================= -->
+<main id="space-pro" class="saas hide">
+  <div class="saas-shell">
+    <aside class="sidebar">
+      <div class="side-label">Cabinet · Saint-Louis</div>
+      <div class="side-link on"><span class="left"><svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agenda du jour</span></div>
+      <div class="side-link" onclick="toast('Vue Demandes en attente')"><span class="left"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Demandes</span><span class="count-pill" id="sidePending">1</span></div>
+      <div class="side-link" onclick="toast('Vue Répertoire patients')"><span class="left"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Patients</span></div>
+      <div class="side-link" onclick="toast('Configuration des horaires récurrents')"><span class="left"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>Disponibilités</span></div>
+      <div class="side-label" style="margin-top:14px">Établissement</div>
+      <div class="side-link" onclick="toast('Accès secrétariat actif')"><span class="left"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>Secrétariat</span></div>
+    </aside>
+
+    <section class="workspace">
+      <div class="ws-head">
+        <div>
+          <h2>Agenda — Dr Aïssatou Fall</h2>
+          <p>Mercredi 16 décembre 2026 · Cabinet Médical de l'Île, Saint-Louis</p>
+        </div>
+        <button class="btn-nav primary" onclick="toast('Plage horaire bloquée dans l\'agenda')">
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          Bloquer un créneau
+        </button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-top">Consultations du jour</div><div class="kpi-val" id="proTotal">5</div><div class="kpi-sub">Synchronisé avec le portail</div></div>
+        <div class="kpi-card"><div class="kpi-top">En attente</div><div class="kpi-val" id="proPending">1</div><div class="kpi-sub" style="color:var(--amber-700)">Validation requise</div></div>
+        <div class="kpi-card"><div class="kpi-top">Patients arrivés</div><div class="kpi-val" id="proArrived">1</div><div class="kpi-sub" style="color:var(--blue-600)">Salle d'attente</div></div>
+        <div class="kpi-card"><div class="kpi-top">Absences (no-show)</div><div class="kpi-val">0</div><div class="kpi-sub">Rappels SMS actifs</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>File active des rendez-vous</h3>
+          <span style="font-size:12px;color:var(--muted)">Toute réservation sur Dr Fall apparaît ici en direct</span>
+        </div>
+        <table id="proTable"></table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ================= SPACE 3: ADMINISTRATION ================= -->
+<main id="space-admin" class="saas hide">
+  <div class="saas-shell">
+    <aside class="sidebar">
+      <div class="side-label">Gouvernance FAJU</div>
+      <div class="side-link on"><span class="left"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>Supervision</span></div>
+      <div class="side-link" onclick="toast('File des dossiers en cours de contrôle')"><span class="left"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Validations</span><span class="count-pill" id="admBadge">3</span></div>
+      <div class="side-link" onclick="toast('Annuaire des structures de Saint-Louis')"><span class="left"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>Structures</span></div>
+      <div class="side-link" onclick="toast('Journal d\'audit et conformité CDP')"><span class="left"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Journal d'audit</span></div>
+    </aside>
+
+    <section class="workspace">
+      <div class="ws-head">
+        <div>
+          <h2>Console d'administration — Saint-Louis</h2>
+          <p>Supervision régionale, contrôle réglementaire et indicateurs clés</p>
+        </div>
+        <button class="btn-nav" onclick="toast('Export CSV téléchargé (démo)')">
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
+          Exporter
+        </button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-top">RDV cette semaine</div><div class="kpi-val" id="admRdv">142</div><div class="kpi-sub">+18% vs sem. préc.</div></div>
+        <div class="kpi-card"><div class="kpi-top">Praticiens vérifiés</div><div class="kpi-val" id="admDocs">34</div><div class="kpi-sub">12 spécialités couvertes</div></div>
+        <div class="kpi-card"><div class="kpi-top">Dossiers à auditer</div><div class="kpi-val" id="admKpi">3</div><div class="kpi-sub" style="color:var(--amber-700)">Justificatifs complets</div></div>
+        <div class="kpi-card"><div class="kpi-top">Taux d'annulation</div><div class="kpi-val">6,4%</div><div class="kpi-sub">Sous l'objectif (&lt;10%)</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Consultations confirmées (7 derniers jours)</h3>
+          <span style="font-size:12px;color:var(--muted)">Région de Saint-Louis</span>
+        </div>
+        <div class="chart-wrap">
+          <div class="bars">
+            <div class="bar-item"><span class="bar-val">19</span><div class="bar-rect" style="height:56%"></div><span class="bar-lbl">Lun</span></div>
+            <div class="bar-item"><span class="bar-val">24</span><div class="bar-rect" style="height:70%"></div><span class="bar-lbl">Mar</span></div>
+            <div class="bar-item"><span class="bar-val">29</span><div class="bar-rect" style="height:85%"></div><span class="bar-lbl">Mer</span></div>
+            <div class="bar-item"><span class="bar-val">22</span><div class="bar-rect" style="height:64%"></div><span class="bar-lbl">Jeu</span></div>
+            <div class="bar-item"><span class="bar-val">34</span><div class="bar-rect peak" style="height:100%"></div><span class="bar-lbl">Ven</span></div>
+            <div class="bar-item"><span class="bar-val">14</span><div class="bar-rect" style="height:41%"></div><span class="bar-lbl">Sam</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Validation des professionnels & établissements</h3>
+          <span style="font-size:12px;color:var(--muted)">Contrôle Ordre National / Agrément</span>
+        </div>
+        <table id="adminTable"></table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mob-nav">
+  <button class="on" data-space="patient" onclick="switchSpace('patient')"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Patient</button>
+  <button data-space="pro" onclick="switchSpace('pro')"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg>Praticien</button>
+  <button data-space="admin" onclick="switchSpace('admin')"><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Admin</button>
+  <button onclick="openMyRdv()"><svg class="ic" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Mes RDV</button>
+</nav>
+
+<!-- ================= PROFILE SLIDE-OVER DRAWER ================= -->
+<div class="drawer-backdrop hide" id="drawerBackdrop" onclick="if(event.target===this)closeDrawer()">
+  <div class="drawer" id="drawerContent"></div>
+</div>
+
+<!-- ================= BOOKING / MY RDV MODAL ================= -->
+<div class="backdrop hide" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PORTRAIT_AISSATOU = "data:image/jpeg;base64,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";
+
+const doctors = [
+  {
+    id:0, name:"Dr Aïssatou Fall", init:"AF", img:PORTRAIT_AISSATOU, avClass:"",
+    spec:"Gynécologie", title:"Gynécologue-Obstétricienne",
+    est:"Cabinet Médical de l'Île", quartier:"Île", addr:"Rue Blaise Diagne, Île de Saint-Louis",
+    fee:15000, langs:["Français","Wolof"], hours:"Lun–Ven : 08h30 – 17h30 · Sam : 09h – 13h",
+    ordre:"ONMS-SL-2016-0412", bio:"Spécialiste en gynécologie médicale, suivi de grossesse et dépistage. Consultations sur rendez-vous au cœur de l'Île de Saint-Louis.",
+    weeks:[
+      {label:"Semaine du 16 déc. 2026", days:[
+        {lbl:"Mercredi", date:"16 déc.", slots:[["09:00",1],["09:30",0],["10:00",1],["10:30",1]]},
+        {lbl:"Jeudi", date:"17 déc.", slots:[["09:00",1],["10:00",1],["11:00",0],["11:30",1]]},
+        {lbl:"Vendredi", date:"18 déc.", slots:[["08:30",1],["09:30",1],["10:30",1],["11:00",1]]}
+      ]},
+      {label:"Semaine du 21 déc. 2026", days:[
+        {lbl:"Lundi", date:"21 déc.", slots:[["09:00",1],["09:30",1],["10:30",1],["11:30",1]]},
+        {lbl:"Mardi", date:"22 déc.", slots:[["09:00",1],["10:00",0],["11:00",1],["15:00",1]]},
+        {lbl:"Mercredi", date:"23 déc.", slots:[["08:30",1],["09:30",1],["10:00",1],["11:00",1]]}
+      ]}
+    ]
+  },
+  {
+    id:1, name:"Dr Mariama Diop", init:"MD", img:null, avClass:"c2",
+    spec:"Gynécologie", title:"Gynécologue",
+    est:"Clinique Médicale de Sor", quartier:"Sor", addr:"Avenue Général de Gaulle, Sor",
+    fee:12000, langs:["Français","Wolof","Pulaar"], hours:"Lun–Sam : 09h00 – 18h00",
+    ordre:"ONMS-SL-2019-0788", bio:"Consultations gynécologiques, échographie pelvienne et suivi prénatal à la Clinique de Sor.",
+    weeks:[
+      {label:"Semaine du 16 déc. 2026", days:[
+        {lbl:"Mercredi", date:"16 déc.", slots:[["11:30",1],["12:00",1],["15:00",1],["15:30",0]]},
+        {lbl:"Jeudi", date:"17 déc.", slots:[["09:30",1],["10:30",1],["14:00",1],["15:00",1]]},
+        {lbl:"Vendredi", date:"18 déc.", slots:[["09:00",0],["10:00",1],["11:00",1],["16:00",1]]}
+      ]},
+      {label:"Semaine du 21 déc. 2026", days:[
+        {lbl:"Lundi", date:"21 déc.", slots:[["09:30",1],["10:30",1],["14:30",1],["15:30",1]]},
+        {lbl:"Mardi", date:"22 déc.", slots:[["10:00",1],["11:00",1],["15:00",1],["16:00",1]]},
+        {lbl:"Mercredi", date:"23 déc.", slots:[["09:00",1],["10:00",1],["11:30",1],["14:00",1]]}
+      ]}
+    ]
+  },
+  {
+    id:2, name:"Dr Ibrahima Sy", init:"IS", img:null, avClass:"c3",
+    spec:"Gynécologie", title:"Gynécologue-Obstétricien",
+    est:"Centre Médical Saint-Louis Nord", quartier:"Ndiolofène", addr:"Quartier Ndiolofène, Saint-Louis",
+    fee:10000, langs:["Français","Wolof"], hours:"Lun–Ven : 08h30 – 16h30",
+    ordre:"ONMS-SL-2014-0219", bio:"Suivi obstétrical et consultations gynécologiques en présentiel au Centre Médical de Ndiolofène.",
+    weeks:[
+      {label:"Semaine du 16 déc. 2026", days:[
+        {lbl:"Mercredi", date:"16 déc.", slots:[["14:00",1],["14:30",1],["15:00",1],["16:00",1]]},
+        {lbl:"Jeudi", date:"17 déc.", slots:[["08:30",1],["09:00",1],["10:00",0],["11:30",1]]},
+        {lbl:"Vendredi", date:"18 déc.", slots:[["09:00",1],["10:00",1],["14:30",1],["15:30",1]]}
+      ]},
+      {label:"Semaine du 21 déc. 2026", days:[
+        {lbl:"Lundi", date:"21 déc.", slots:[["09:00",1],["10:00",1],["14:00",1],["15:00",1]]},
+        {lbl:"Mardi", date:"22 déc.", slots:[["08:30",1],["09:30",1],["11:00",1],["14:30",1]]},
+        {lbl:"Mercredi", date:"23 déc.", slots:[["09:00",1],["10:30",1],["14:00",1],["15:30",1]]}
+      ]}
+    ]
+  },
+  {
+    id:3, name:"Dr Ndeye Khady Ndiaye", init:"KN", img:null, avClass:"c4",
+    spec:"Pédiatrie", title:"Pédiatre",
+    est:"Cabinet Pédiatrique du Fleuve", quartier:"Île", addr:"Quai Roume, Île de Saint-Louis",
+    fee:12000, langs:["Français","Wolof"], hours:"Lun–Sam : 08h30 – 17h00",
+    ordre:"ONMS-SL-2018-0540", bio:"Suivi du nourrisson et de l'enfant, vaccinations et consultations pédiatriques générales.",
+    weeks:[
+      {label:"Semaine du 16 déc. 2026", days:[
+        {lbl:"Mercredi", date:"16 déc.", slots:[["09:00",1],["10:00",1],["11:00",1],["15:00",1]]},
+        {lbl:"Jeudi", date:"17 déc.", slots:[["08:30",1],["09:30",1],["10:30",1],["16:00",1]]},
+        {lbl:"Vendredi", date:"18 déc.", slots:[["09:00",1],["10:00",0],["11:30",1],["15:30",1]]}
+      ]},
+      {label:"Semaine du 21 déc. 2026", days:[
+        {lbl:"Lundi", date:"21 déc.", slots:[["09:00",1],["10:00",1],["11:00",1],["15:00",1]]},
+        {lbl:"Mardi", date:"22 déc.", slots:[["09:30",1],["10:30",1],["14:30",1],["16:00",1]]},
+        {lbl:"Mercredi", date:"23 déc.", slots:[["09:00",1],["10:00",1],["11:00",1],["15:00",1]]}
+      ]}
+    ]
+  },
+  {
+    id:4, name:"Dr Cheikh Tidiane Ba", init:"CB", img:null, avClass:"c5",
+    spec:"Cardiologie", title:"Cardiologue",
+    est:"Polyclinique Nord", quartier:"Sor", addr:"Route de Khor, Sor, Saint-Louis",
+    fee:20000, langs:["Français"], hours:"Lun–Ven : 09h00 – 17h00",
+    ordre:"ONMS-SL-2012-0104", bio:"Bilans cardiovasculaires, suivi d'hypertension artérielle et électrocardiogrammes.",
+    weeks:[
+      {label:"Semaine du 16 déc. 2026", days:[
+        {lbl:"Mercredi", date:"16 déc.", slots:[["10:00",1],["11:00",1],["15:00",1],["16:00",1]]},
+        {lbl:"Jeudi", date:"17 déc.", slots:[["09:00",1],["10:30",1],["14:30",1],["16:00",1]]},
+        {lbl:"Vendredi", date:"18 déc.", slots:[["09:30",1],["11:00",1],["15:00",1],["16:30",1]]}
+      ]},
+      {label:"Semaine du 21 déc. 2026", days:[
+        {lbl:"Lundi", date:"21 déc.", slots:[["09:00",1],["10:30",1],["14:00",1],["16:00",1]]},
+        {lbl:"Mardi", date:"22 déc.", slots:[["09:30",1],["11:00",1],["15:00",1],["16:30",1]]},
+        {lbl:"Mercredi", date:"23 déc.", slots:[["09:00",1],["10:00",1],["14:30",1],["16:00",1]]}
+      ]}
+    ]
+  }
+];
+
+const weekState = {};
+doctors.forEach(d => weekState[d.id] = 0);
+
+let sortMode = "avail", onlyWolof = false;
+const myAppointments = [
+  {ref:"FJ-2026-0007", doc:"Dr Moussa Gueye", spec:"Médecine générale", date:"04 nov. 2026", time:"10:00", place:"Cabinet médical, Saint-Louis", status:"Terminé", cls:"muted"}
+];
+const proData = [
+  {time:"09:00", patient:"Aminata Ndiaye", ref:"FJ-2026-0041", motif:"Consultation", status:"Confirmé", cls:"ok"},
+  {time:"09:30", patient:"Fatou Sow", ref:"FJ-2026-0038", motif:"Suivi prénatal", status:"Patient arrivé", cls:"in"},
+  {time:"10:30", patient:"Khady Ba", ref:"FJ-2026-0042", motif:"Première consultation", status:"En attente", cls:"wait"},
+  {time:"11:00", patient:"Awa Sarr", ref:"FJ-2026-0039", motif:"Contrôle", status:"Confirmé", cls:"ok"}
+];
+const adminData = [
+  ["Dr Ousmane Diallo","Dentisterie","Diplôme + N° Ordre + CNI"],
+  ["Dr Fatimata Kane","Ophtalmologie","Diplôme + N° Ordre + CNI"],
+  ["Clinique Teranga","Structure médicale","Agrément ministériel"]
+];
+
+let booking = null, refSeq = 42, admRdvCount = 142, admDocCount = 34;
+const fmtFee = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+
+function avatarHtml(d, size){
+  const st = size ? `style="width:${size}px;height:${size}px"` : "";
+  return d.img
+    ? `<div class="avatar" ${st}><img src="${d.img}" alt="${d.name}"></div>`
+    : `<div class="avatar ${d.avClass}" ${st}>${d.init}</div>`;
+}
+
+function setSort(mode, el){
+  sortMode = mode;
+  document.querySelectorAll("[data-sort]").forEach(b=>b.classList.remove("on"));
+  el.classList.add("on");
+  renderDoctors();
+}
+function toggleWolof(el){
+  onlyWolof = !onlyWolof;
+  el.classList.toggle("on", onlyWolof);
+  renderDoctors();
+}
+function resetFilters(){
+  document.getElementById("qText").value = "";
+  document.getElementById("qSpec").value = "";
+  document.getElementById("qLoc").value = "";
+  onlyWolof = false;
+  document.getElementById("wolofPill").classList.remove("on");
+  renderDoctors();
+}
+function changeWeek(docId, delta){
+  const d = doctors.find(x=>x.id===docId);
+  weekState[docId] = Math.max(0, Math.min(d.weeks.length - 1, weekState[docId] + delta));
+  renderDoctors();
+}
+
+function renderDoctors(){
+  const txt = document.getElementById("qText").value.trim().toLowerCase();
+  const spec = document.getElementById("qSpec").value;
+  const loc = document.getElementById("qLoc").value;
+
+  let list = doctors.filter(d => {
+    if (spec && d.spec !== spec) return false;
+    if (loc && d.quartier !== loc) return false;
+    if (onlyWolof && !d.langs.includes("Wolof")) return false;
+    if (txt && !(d.name.toLowerCase().includes(txt) || d.spec.toLowerCase().includes(txt) || d.est.toLowerCase().includes(txt) || d.addr.toLowerCase().includes(txt))) return false;
+    return true;
+  });
+  if (sortMode === "price") list.sort((a,b)=>a.fee - b.fee);
+
+  document.getElementById("resTitle").textContent = `${list.length} professionnel${list.length>1?"s":""} vérifié${list.length>1?"s":""}${spec?" en "+spec:""}`;
+  const container = document.getElementById("docList");
+  if (!list.length){
+    container.innerHTML = `<div class="empty-state">
+      <svg class="ic" style="width:32px;height:32px;color:#94A3B8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <h3>Aucun praticien ne correspond à ces critères</h3>
+      <p style="font-size:13px;margin-bottom:16px">Essayez d'élargir le quartier ou la spécialité recherchée.</p>
+      <button class="btn-nav primary" onclick="resetFilters()">Afficher tous les praticiens</button>
+    </div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(d => {
+    const wi = weekState[d.id], wk = d.weeks[wi];
+    return `
+    <article class="doc-card">
+      <div class="doc-info">
+        <div>
+          <div class="doc-head">
+            ${avatarHtml(d)}
+            <div>
+              <div class="doc-name" onclick="openProfile(${d.id})">${d.name} <span class="verified"><svg class="ic ic-xs" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Vérifié</span></div>
+              <div class="doc-spec">${d.title}</div>
+            </div>
+          </div>
+          <div class="doc-meta" style="margin-top:16px">
+            <div><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>${d.est}</div>
+            <div><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${d.addr}</div>
+            <div><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>${d.langs.join(", ")}</div>
+          </div>
+        </div>
+        <div class="doc-foot">
+          <div class="fee">${fmtFee(d.fee)}<span>Tarif indicatif · Présentiel</span></div>
+          <button class="link-btn" onclick="openProfile(${d.id})">Voir la fiche <svg class="ic ic-xs" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="doc-agenda">
+        <div>
+          <div class="agenda-top">
+            <span class="week-lbl">${wk.label}</span>
+            <div class="week-nav">
+              <button class="wk-btn" ${wi===0?"disabled":""} onclick="changeWeek(${d.id},-1)" title="Semaine précédente"><svg class="ic ic-xs" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="wk-btn" ${wi===d.weeks.length-1?"disabled":""} onclick="changeWeek(${d.id},1)" title="Semaine suivante"><svg class="ic ic-xs" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+            </div>
+          </div>
+          <div class="agenda-grid">
+            ${wk.days.map((day, di) => `
+              <div>
+                <div class="day-col-head"><b>${day.lbl}</b><span>${day.date}</span></div>
+                <div class="slot-stack">
+                  ${day.slots.map(([t, ok], si) => ok
+                    ? `<button class="slot-btn" onclick="startBooking(${d.id},${wi},${di},${si})">${t}</button>`
+                    : `<button class="slot-btn taken" disabled title="Créneau réservé">${t}</button>`
+                  ).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+        <div class="agenda-note">
+          <span>Créneaux en temps réel · Heure locale (UTC)</span>
+          <span>Verrouillage anti-doublon actif</span>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+/* ================= PROFILE SLIDE-OVER DRAWER ================= */
+function openProfile(id){
+  const d = doctors.find(x=>x.id===id);
+  const firstDay = d.weeks[0].days[0];
+  const firstSlotIdx = firstDay.slots.findIndex(s=>s[1]);
+  const nextTime = firstSlotIdx >= 0 ? firstDay.slots[firstSlotIdx][0] : null;
+  document.getElementById("drawerContent").innerHTML = `
+    <div class="drawer-head">
+      <h3>Fiche professionnelle</h3>
+      <button class="close-btn" onclick="closeDrawer()"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="drawer-body">
+      <div class="doc-head" style="margin-bottom:20px">
+        ${avatarHtml(d, 70)}
+        <div>
+          <div class="doc-name" style="cursor:default;font-size:18px">${d.name}</div>
+          <div class="doc-spec" style="margin-bottom:6px">${d.title}</div>
+          <span class="verified"><svg class="ic ic-xs" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Profil vérifié · ${d.ordre}</span>
+        </div>
+      </div>
+      <p style="font-size:13.5px;color:var(--ink-2);line-height:1.6;margin-bottom:18px">${d.bio}</p>
+      <div class="summary-box">
+        <div class="s-row"><span>Établissement</span><span>${d.est}</span></div>
+        <div class="s-row"><span>Horaires</span><span>${d.hours}</span></div>
+        <div class="s-row"><span>Tarif indicatif</span><span>${fmtFee(d.fee)}</span></div>
+        <div class="s-row"><span>Paiement sur place</span><span>Espèces · Wave · Orange Money</span></div>
+        <div class="s-row"><span>Langues parlées</span><span>${d.langs.join(", ")}</span></div>
+      </div>
+      <div class="map-card">
+        <div class="map-visual">
+          <div class="map-pin"><svg class="ic ic-xs" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${d.est}</div>
+        </div>
+        <div class="map-meta">
+          <span>${d.addr}</span>
+          <button class="link-btn" onclick="toast('Itinéraire ouvert pour ${d.est}')">Itinéraire</button>
+        </div>
+      </div>
+    </div>
+    <div class="drawer-foot">
+      ${nextTime
+        ? `<button class="btn-primary" onclick="closeDrawer();startBooking(${d.id},0,0,${firstSlotIdx})">Réserver le prochain créneau (${firstDay.lbl} · ${nextTime})</button>`
+        : `<button class="btn-secondary" onclick="closeDrawer()">Voir les autres dates dans le calendrier</button>`}
+    </div>
+  `;
+  document.getElementById("drawerBackdrop").classList.remove("hide");
+}
+function closeDrawer(){document.getElementById("drawerBackdrop").classList.add("hide")}
+
+/* ================= 3-STEP BOOKING FLOW ================= */
+function stepperHtml(step){
+  const labels = ["Coordonnées","Vérification SMS","Confirmation"];
+  return `<div class="stepper">${labels.map((l,i)=>{
+    const idx=i+1, cls = idx<step?"done":idx===step?"active":"";
+    return `${i>0?'<div class="step-line"></div>':''}<div class="step-item ${cls}"><div class="step-dot">${idx<step?'✓':idx}</div><span>${l}</span></div>`;
+  }).join("")}</div>`;
+}
+
+function startBooking(docId, wi, di, si){
+  const d = doctors.find(x=>x.id===docId);
+  const day = d.weeks[wi].days[di];
+  const time = day.slots[si][0];
+  booking = {doc:d, wi, di, si, date:`${day.lbl} ${day.date} 2026`, time, name:"Aminata Ndiaye", phone:"+221 77 458 12 90", motif:"Première consultation"};
+  renderStep1();
+}
+
+function renderStep1(){
+  const d = booking.doc;
+  showModal(`
+    <div class="modal-head"><h3>Réserver un rendez-vous</h3><button class="close-btn" onclick="closeModal()"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      ${stepperHtml(1)}
+      <div class="summary-box">
+        <div class="s-row"><span>Praticien</span><span>${d.name}</span></div>
+        <div class="s-row"><span>Créneau choisi</span><span style="color:var(--blue-600)">${booking.date} à ${booking.time}</span></div>
+        <div class="s-row"><span>Lieu & Tarif</span><span>${d.est} · ${fmtFee(d.fee)}</span></div>
+      </div>
+      <div class="form-grid">
+        <div class="f-group full">
+          <label>Motif de consultation</label>
+          <select id="bMotif">
+            <option>Première consultation</option>
+            <option>Consultation de suivi</option>
+            <option>Contrôle / Résultats d'examens</option>
+          </select>
+        </div>
+        <div class="f-group full">
+          <label>Prénom et nom du patient</label>
+          <input id="bName" value="${booking.name}">
+        </div>
+        <div class="f-group">
+          <label>Téléphone (Sénégal)</label>
+          <input id="bPhone" value="${booking.phone}" placeholder="+221 77 000 00 00">
+          <span class="err-txt hide" id="phoneErr">Numéro sénégalais invalide (+221 7X...)</span>
+        </div>
+        <div class="f-group">
+          <label>E-mail (facultatif)</label>
+          <input id="bMail" placeholder="nom@exemple.sn">
+        </div>
+      </div>
+      <button class="btn-primary" onclick="goStep2()">Continuer vers la vérification SMS</button>
+      <button class="btn-secondary" onclick="closeModal()">Annuler</button>
+    </div>
+  `);
+}
+
+function goStep2(){
+  const phone = document.getElementById("bPhone").value.trim();
+  const digits = phone.replace(/\D/g,"");
+  if (digits.length < 9){
+    document.getElementById("phoneErr").classList.remove("hide");
+    return;
+  }
+  booking.name = document.getElementById("bName").value.trim() || "Aminata Ndiaye";
+  booking.phone = phone;
+  booking.motif = document.getElementById("bMotif").value;
+
+  showModal(`
+    <div class="modal-head"><h3>Vérification du numéro</h3><button class="close-btn" onclick="closeModal()"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      ${stepperHtml(2)}
+      <p style="font-size:13.5px;color:var(--ink-2);text-align:center;line-height:1.5">
+        Un code de sécurité à 4 chiffres a été envoyé par SMS au <b>${booking.phone}</b>.
+      </p>
+      <div class="otp-row">
+        <input class="otp-box" maxlength="1" id="o1" oninput="otpNext(this,'o2')">
+        <input class="otp-box" maxlength="1" id="o2" oninput="otpNext(this,'o3')">
+        <input class="otp-box" maxlength="1" id="o3" oninput="otpNext(this,'o4')">
+        <input class="otp-box" maxlength="1" id="o4">
+      </div>
+      <div style="text-align:center;margin-bottom:16px">
+        <button class="link-btn" onclick="fillDemoOtp()">Remplir le code de démonstration (4821)</button>
+      </div>
+      <button class="btn-primary" onclick="finalizeBooking()">Valider et confirmer le rendez-vous</button>
+      <button class="btn-secondary" onclick="renderStep1()">Modifier mes coordonnées</button>
+    </div>
+  `);
+  setTimeout(()=>document.getElementById("o1").focus(), 60);
+}
+
+function otpNext(el, nextId){ if(el.value.length===1) document.getElementById(nextId).focus(); }
+function fillDemoOtp(){ ["4","8","2","1"].forEach((v,i)=>document.getElementById("o"+(i+1)).value=v); }
+
+function finalizeBooking(){
+  const d = booking.doc;
+  // Lock slot immediately (anti double-booking)
+  d.weeks[booking.wi].days[booking.di].slots[booking.si][1] = 0;
+  refSeq++;
+  const ref = `FJ-2026-00${refSeq}`;
+
+  // Add to Patient's appointments
+  myAppointments.unshift({
+    ref, doc:d.name, spec:d.spec, date:booking.date, time:booking.time,
+    place:d.est, status:"Confirmé", cls:"ok"
+  });
+  document.getElementById("rdvBadge").textContent = myAppointments.length;
+
+  // Sync live to Dr Aïssatou Fall's Pro Agenda + Admin KPI
+  admRdvCount++;
+  document.getElementById("admRdv").textContent = admRdvCount;
+  if (d.id === 0){
+    proData.unshift({time:booking.time, patient:booking.name, ref, motif:booking.motif, status:"Confirmé", cls:"ok"});
+    drawPro();
+  }
+  renderDoctors();
+
+  showModal(`
+    <div class="modal-head"><h3>Rendez-vous confirmé</h3><button class="close-btn" onclick="closeModal()"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      ${stepperHtml(3)}
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--emerald-50);color:var(--emerald-600);display:flex;align-items:center;justify-content:center;flex:none">
+          <svg class="ic" viewBox="0 0 24 24" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div>
+          <div style="font-size:15.5px;font-weight:700;color:var(--navy-900)">Créneau réservé et verrouillé</div>
+          <div style="font-size:13px;color:var(--muted)">Référence : <b style="color:var(--navy-900)">${ref}</b></div>
+        </div>
+      </div>
+      <div class="sms-preview">
+        <div class="sms-h"><span>SMS envoyé au ${booking.phone}</span><span>FAJU · À l'instant</span></div>
+        Bonjour ${booking.name.split(" ")[0]}, votre RDV avec ${d.name} est confirmé le ${booking.date} à ${booking.time} (${d.est}). Réf. ${ref}. Annulation gratuite jusqu'à 12h avant.
+      </div>
+      <button class="btn-primary" onclick="openMyRdv()">Voir mes rendez-vous</button>
+      ${d.id===0?`<button class="btn-secondary" onclick="closeModal();switchSpace('pro');toast('Rendez-vous synchronisé dans l\\'agenda de Dr Fall')">Voir dans l'Espace Praticien</button>`:""}
+    </div>
+  `);
+}
+
+function openMyRdv(){
+  showModal(`
+    <div class="modal-head"><h3>Mes rendez-vous</h3><button class="close-btn" onclick="closeModal()"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      ${myAppointments.map((m,i)=>`
+        <div class="summary-box" style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <b>${m.doc}</b>
+            <span class="status ${m.cls}">${m.status}</span>
+          </div>
+          <div style="font-size:13px;color:var(--ink-2)">${m.date} à <b>${m.time}</b> · ${m.place}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px">Référence : ${m.ref}</div>
+          ${m.status==="Confirmé"?`<div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div><button class="act-btn" onclick="toast('Demande de report transmise au secrétariat')">Reporter</button><button class="act-btn danger" onclick="cancelMyRdv(${i})">Annuler</button></div>
+            <span style="font-size:11px;color:var(--muted)">Délai limite : 12h avant</span>
+          </div>`:""}
+        </div>
+      `).join("")}
+      <button class="btn-secondary" onclick="closeModal()">Fermer</button>
+    </div>
+  `);
+}
+
+function cancelMyRdv(idx){
+  const m = myAppointments[idx];
+  m.status = "Annulé"; m.cls = "muted";
+  const p = proData.find(x=>x.ref===m.ref);
+  if (p){ p.status = "Annulé (patient)"; p.cls = "muted"; drawPro(); }
+  openMyRdv();
+  toast("Rendez-vous annulé · Notification transmise au cabinet");
+}
+
+function showModal(html){
+  document.getElementById("modalContent").innerHTML = html;
+  document.getElementById("modalBackdrop").classList.remove("hide");
+}
+function closeModal(){document.getElementById("modalBackdrop").classList.add("hide")}
+
+/* ================= SPACE SWITCHING ================= */
+function switchSpace(name){
+  document.querySelectorAll("[data-space]").forEach(b=>b.classList.toggle("on", b.dataset.space===name));
+  ["patient","pro","admin"].forEach(s=>document.getElementById("space-"+s).classList.toggle("hide", s!==name));
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+document.querySelectorAll(".role-switch button").forEach(b=>b.onclick=()=>switchSpace(b.dataset.space));
+
+/* ================= PRO WORKSPACE ================= */
+function syncPatientStatus(ref, status, cls){
+  const m = myAppointments.find(x=>x.ref===ref);
+  if (m){ m.status = status; m.cls = cls; }
+}
+function updatePro(i, status, cls, msg){
+  proData[i].status = status; proData[i].cls = cls;
+  syncPatientStatus(proData[i].ref, status, cls);
+  drawPro(); toast(msg);
+}
+function drawPro(){
+  const pending = proData.filter(r=>r.cls==="wait").length;
+  const arrived = proData.filter(r=>r.cls==="in").length;
+  document.getElementById("proTotal").textContent = proData.length;
+  document.getElementById("proPending").textContent = pending;
+  document.getElementById("sidePending").textContent = pending;
+  document.getElementById("proArrived").textContent = arrived;
+  document.getElementById("proTable").innerHTML = `<tr><th>Heure</th><th>Patient</th><th>Référence</th><th>Motif</th><th>Statut</th><th>Actions</th></tr>` +
+  proData.map((r,i)=>`<tr>
+    <td><b>${r.time}</b></td>
+    <td><b>${r.patient}</b></td>
+    <td style="color:var(--muted)">${r.ref}</td>
+    <td style="color:var(--ink-2)">${r.motif}</td>
+    <td><span class="status ${r.cls}">${r.status}</span></td>
+    <td>${
+      r.cls==="wait"?`<button class="act-btn primary" onclick="updatePro(${i},'Confirmé','ok','Rendez-vous confirmé · SMS envoyé')">Confirmer</button><button class="act-btn danger" onclick="updatePro(${i},'Refusé','muted','Demande refusée')">Refuser</button>`:
+      r.cls==="ok"?`<button class="act-btn" onclick="updatePro(${i},'Patient arrivé','in','Arrivée enregistrée par le secrétariat')">Marquer arrivé</button>`:
+      r.cls==="in"?`<button class="act-btn primary" onclick="updatePro(${i},'Terminé','muted','Consultation clôturée')">Terminer</button>`:""
+    }</td>
+  </tr>`).join("");
+}
+
+/* ================= ADMIN WORKSPACE ================= */
+function decideAdmin(i, ok){
+  adminData.splice(i,1);
+  if (ok){ admDocCount++; document.getElementById("admDocs").textContent = admDocCount; }
+  drawAdmin();
+  toast(ok ? "Praticien validé et publié avec badge « Vérifié »" : "Dossier refusé avec notification");
+}
+function drawAdmin(){
+  document.getElementById("admBadge").textContent = adminData.length;
+  document.getElementById("admKpi").textContent = adminData.length;
+  document.getElementById("adminTable").innerHTML = `<tr><th>Professionnel / Structure</th><th>Spécialité</th><th>Justificatifs contrôlés</th><th>Décision</th></tr>` +
+  (adminData.map((r,i)=>`<tr>
+    <td><b>${r[0]}</b></td>
+    <td>${r[1]}</td>
+    <td><span class="verified"><svg class="ic ic-xs" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> ${r[2]}</span></td>
+    <td><button class="act-btn primary" onclick="decideAdmin(${i},true)">Valider</button><button class="act-btn danger" onclick="decideAdmin(${i},false)">Refuser</button></td>
+  </tr>`).join("") || `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:26px">Tous les dossiers en attente ont été traités.</td></tr>`);
+}
+
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.innerHTML = `<svg class="ic ic-sm" style="color:#38BDF8" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg><span>${msg}</span>`;
+  el.classList.add("show");
+  clearTimeout(window._t);window._t = setTimeout(()=>el.classList.remove("show"), 2600);
+}
+
+renderDoctors();
+drawPro();
+drawAdmin();
+</script>
+</body>
+</html>
