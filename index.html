@@ -296,6 +296,24 @@ svg.ic-xs{width:13px;height:13px}
 }
 .flow-btn:hover{background:rgba(255,255,255,0.08);color:#fff}
 .flow-btn.on{background:var(--blue-600);border-color:var(--blue-600);color:#fff;font-weight:600}
+
+.mob-mode-pill{
+  display:none;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.2);
+  color:#fff;font-size:11.5px;font-weight:600;padding:6px 10px;border-radius:999px;cursor:pointer;
+}
+
+/* Plein écran natif sur vrai téléphone */
+@media (max-width: 640px){
+  html,body{height:100%;background:var(--bg);overflow:hidden}
+  .studio-bar,.side-panel,.status-bar,.island,.home-ind{display:none !important}
+  .stage{padding:0;margin:0;max-width:none;height:100dvh;display:block}
+  .device-wrap,.device,.screen{width:100% !important;height:100dvh !important;border-radius:0 !important;padding:0 !important;box-shadow:none !important;background:var(--bg)}
+  .app-hdr{padding-top:16px}
+  .app-hdr.light{padding-top:14px}
+  .tabbar{padding-bottom:max(10px, env(safe-area-inset-bottom))}
+  .sticky-cta{padding-bottom:max(14px, env(safe-area-inset-bottom))}
+  .mob-mode-pill{display:inline-flex;align-items:center;gap:5px}
+}
 </style>
 </head>
 <body>
@@ -451,10 +469,13 @@ const screens = {
     <div class="app-hdr">
       <div class="hdr-row">
         <div><div class="hdr-hi">Saint-Louis, Sénégal</div><div class="hdr-name">Bonjour Aminata</div></div>
-        <button class="notif-btn" onclick="showPush('Rappel : Pensez à arriver 10 min avant votre consultation.')">
-          <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span class="notif-dot"></span>
-        </button>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="mob-mode-pill" onclick="state.mode='pro';go('pro')">Espace Pro</button>
+          <button class="notif-btn" onclick="showPush('Rappel : Pensez à arriver 10 min avant votre consultation.')">
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot"></span>
+          </button>
+        </div>
       </div>
       <div class="m-search" onclick="go('search')">
         <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -663,7 +684,10 @@ const screens = {
     <div class="app-hdr">
       <div class="hdr-row" style="margin-bottom:4px">
         <div><div class="hdr-hi">FAJU Pro · Agenda du jour</div><div class="hdr-name">Dr Aïssatou Fall</div></div>
-        <span class="v-tag" style="background:rgba(16,185,129,0.2);color:#6EE7B7">En ligne</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="mob-mode-pill" onclick="state.mode='patient';go('home')">Vue Patient</button>
+          <span class="v-tag" style="background:rgba(16,185,129,0.2);color:#6EE7B7">En ligne</span>
+        </div>
       </div>
     </div>
     <div class="view">
